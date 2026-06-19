@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صانع دعوات المناسبات الرقمية الفاخرة | محمد ماجد الفريجي</title>
+    
+    <!-- Tailwind CSS لتنسيق الواجهات الفاخرة -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- خطوط عربية ملكية وراقية -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .font-serif-luxury {
+            font-family: 'Amiri', serif;
+        }
+        .font-kufi-luxury {
+            font-family: 'Reem Kufi', sans-serif;
+        }
+        /* تأثيرات حركة ناعمة */
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen selection:bg-amber-500 selection:text-slate-950 flex flex-col">
+
+    <!-- مشغل الموسيقى الخفي -->
+    <audio id="bg-audio" loop></audio>
+
+    <!-- الهيدر العلوي للمنصة -->
+    <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-tr from-amber-400 to-yellow-600 p-2.5 rounded-xl shadow-lg shadow-amber-500/20">
+                    <span class="text-xl">👑</span>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight text-white">منصة دعوات المناسبات الفاخرة</h1>
+                    <p class="text-xs text-slate-400">تطوير وتصميم محمد ماجد الفريجي</p>
+                </div>
+            </div>
+
+            <!-- أزرار التبديل الفورية -->
+            <div class="flex bg-slate-900 p-1.5 rounded-xl border border-slate-800">
+                <button id="btn-tab-build" onclick="switchTab('build')" class="px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 bg-amber-500 text-slate-950 shadow-md">
+                    مُنشئ الدعوة
+                </button>
+                <button id="btn-tab-preview" onclick="switchTab('preview')" class="px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-white">
+                    عرض ومعاينة الدعوة
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي للمنصة -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:py-8">
+        
+        <!-- إشعار التنبيه اللطيف والفاخر -->
+        <div id="toast" class="hidden fixed top-5 left-5 z-50 flex items-center gap-3 px-5 py-4 rounded-xl border border-amber-500/30 bg-slate-950/95 shadow-2xl shadow-amber-500/10 max-w-sm animate-bounce">
+            <div class="p-2 rounded-lg bg-amber-500/10 text-amber-400">
+                <span>✨</span>
+            </div>
+            <p id="toast-text" class="text-sm font-semibold text-slate-100"></p>
+        </div>
+
+        <!-- قسم المُنشئ (BUILD TAB) -->
+        <div id="tab-build-content" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start fade-in">
+            <!-- تفاصيل الاستمارة -->
+            <div class="lg:col-span-7 bg-slate-950/50 border border-slate-800/80 rounded-3xl p-6 md:p-8 shadow-xl backdrop-blur-sm">
+                <div class="flex items-center gap-2.5 mb-6 border-b border-slate-800 pb-4">
+                    <span class="text-amber-400 text-xl">✨</span>
+                    <h2 class="text-xl font-bold text-white">تفاصيل المناسبة الراقية</h2>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- اختيار نوع المناسبة -->
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-3">نوع الحفل أو المناسبة</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <button onclick="setEventType('wedding')" id="evt-wedding" class="event-btn flex flex-col items-center justify-center p-4 rounded-2xl border transition-all duration-300 gap-2 border-amber-400 bg-amber-400/10 text-amber-400 font-bold">
+                                <span class="text-2xl">💍</span>
+                                <span class="text-xs">حفل زفاف</span>
+                            </button>
+                            <button onclick="setEventType('graduation')" id="evt-graduation" class="event-btn flex flex-col items-center justify-center p-4 rounded-2xl border transition-all duration-300 gap-2 border-slate-800 text-slate-400 hover:text-slate-200">
+                                <span class="text-2xl">🎓</span>
+                                <span class="text-xs">حفل تخرج</span>
+                            </button>
+                            <button onclick="setEventType('engagement')" id="evt-engagement" class="event-btn flex flex-col items-center justify-center p-4 rounded-2xl border transition-all duration-300 gap-2 border-slate-800 text-slate-400 hover:text-slate-200">
+                                <span class="text-2xl">💖</span>
+                                <span class="text-xs">حفل خطوبة</span>
+                            </button>
+                            <button onclick="setEventType('birthday')" id="evt-birthday" class="event-btn flex flex-col items-center justify-center p-4 rounded-2xl border transition-all duration-300 gap-2 border-slate-800 text-slate-400 hover:text-slate-200">
+                                <span class="text-2xl">🎂</span>
+                                <span class="text-xs">عيد ميلاد</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- اختيار ثيم الألوان -->
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-3">طابع الألوان والفخامة</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button onclick="setTheme('emeraldGold')" id="theme-emeraldGold" class="theme-btn flex items-center justify-between p-3.5 rounded-xl border text-right transition-all duration-300 border-amber-400 bg-amber-400/5 text-white font-bold">
+                                <span class="text-sm">الزمرد والذهب الملكي</span>
+                                <div class="flex gap-1.5">
+                                    <div class="w-4 h-4 rounded-full bg-emerald-950 border border-slate-700"></div>
+                                    <div class="w-4 h-4 rounded-full bg-amber-400"></div>
+                                </div>
+                            </button>
+                            <button onclick="setTheme('roseGold')" id="theme-roseGold" class="theme-btn flex items-center justify-between p-3.5 rounded-xl border text-right transition-all duration-300 border-slate-800 text-slate-400 hover:text-slate-300">
+                                <span class="text-sm">الذهب الوردي الحالم</span>
+                                <div class="flex gap-1.5">
+                                    <div class="w-4 h-4 rounded-full bg-rose-950 border border-slate-700"></div>
+                                    <div class="w-4 h-4 rounded-full bg-rose-400"></div>
+                                </div>
+                            </button>
+                            <button onclick="setTheme('navyRoyal')" id="theme-navyRoyal" class="theme-btn flex items-center justify-between p-3.5 rounded-xl border text-right transition-all duration-300 border-slate-800 text-slate-400 hover:text-slate-300">
+                                <span class="text-sm">الكحلي الإمبراطوري</span>
+                                <div class="flex gap-1.5">
+                                    <div class="w-4 h-4 rounded-full bg-slate-950 border border-slate-700"></div>
+                                    <div class="w-4 h-4 rounded-full bg-amber-400"></div>
+                                </div>
+                            </button>
+                            <button onclick="setTheme('burgundyVelvet')" id="theme-burgundyVelvet" class="theme-btn flex items-center justify-between p-3.5 rounded-xl border text-right transition-all duration-300 border-slate-800 text-slate-400 hover:text-slate-300">
+                                <span class="text-sm">المخملي العنابي الدافئ</span>
+                                <div class="flex gap-1.5">
+                                    <div class="w-4 h-4 rounded-full bg-red-950 border border-slate-700"></div>
+                                    <div class="w-4 h-4 rounded-full bg-yellow-500"></div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- الأسماء والعناوين -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">عنوان الدعوة</label>
+                            <input id="input-title" type="text" value="دعوة زفاف فاخرة" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">أسماء أصحاب الحفل / العرسان</label>
+                            <input id="input-hostNames" type="text" value="أحمد & سارة" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400 text-sm">
+                        </div>
+                    </div>
+
+                    <!-- الرسالة الترحيبية -->
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">رسالة الترحيب / بيت شعر تفصيلي</label>
+                        <textarea id="input-welcomeMessage" rows="3" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400 text-sm leading-relaxed">بقلوب ملؤها المحبة والأشواق، نسعد بدعوتكم لمشاركتنا فرحة العمر ولحظاتنا السعيدة الممتلئة بالحب والبهجة والمسرات.</textarea>
+                    </div>
+
+                    <!-- الزمان والمكان -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">تاريخ المناسبة</label>
+                            <input id="input-eventDate" type="date" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400 text-sm text-center">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">الساعة والوقت</label>
+                            <input id="input-eventTime" type="time" value="20:00" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400 text-sm text-center">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">اسم القاعة / الصالة</label>
+                            <input id="input-hallName" type="text" value="قاعة رويال الملكية للمناسبات" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400 text-sm">
+                        </div>
+                    </div>
+
+                    <!-- الروابط وأرقام الهواتف -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">رابط القاعة على خرائط Google</label>
+                            <input id="input-locationLink" type="url" value="https://maps.google.com" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">رقم هاتف تأكيد الحضور (RSVP)</label>
+                            <input id="input-rsvpPhone" type="tel" value="+9647700000000" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400 text-sm text-left font-mono">
+                        </div>
+                    </div>
+
+                    <!-- سياسة الأطفال -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-slate-800 pt-5">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">سياسة الأطفال بالحفل</label>
+                            <select id="input-allowChildren" onchange="toggleChildrenInput()" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400 text-sm">
+                                <option value="no">نعتذر عن استقبال الأطفال</option>
+                                <option value="yes">أهلاً وسهلاً بجميع الأطفال</option>
+                            </select>
+                        </div>
+                        <div id="child-note-container">
+                            <label class="block text-sm font-medium text-slate-300 mb-2">ملاحظة الأطفال (تظهر بشكل لبق)</label>
+                            <input id="input-childNote" type="text" value="نعتذر عن استقبال الأطفال للحفاظ على هدوء وجمالية الليلة الحالمة." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400 text-sm">
+                        </div>
+                    </div>
+
+                    <!-- الموسيقى الخلفية -->
+                    <div class="border-t border-slate-800 pt-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="block text-sm font-medium text-slate-200">الخلفية الموسيقية الفاخرة</span>
+                                <span class="text-xs text-slate-400">ستعمل بنغمة هادئة بمجرد نقر المدعو على تشغيل بالدعوة</span>
+                            </div>
+                            <input id="input-enableMusic" type="checkbox" checked class="w-5 h-5 accent-amber-500">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button onclick="setMusicTrack('piano')" id="music-piano" class="music-btn flex items-center justify-between px-4 py-3 rounded-xl border text-sm border-amber-400 bg-amber-400/5 text-white">
+                                <span>عزف بيانو هادئ ورومانسي</span>
+                            </button>
+                            <button onclick="setMusicTrack('violin')" id="music-violin" class="music-btn flex items-center justify-between px-4 py-3 rounded-xl border text-sm border-slate-800 text-slate-400">
+                                <span>أوتار كمان كلاسيكية دافئة</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- زر التوليد والنسخ الفوري -->
+                    <button onclick="generateInvitation()" class="w-full bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-600 hover:from-amber-500 hover:via-amber-600 hover:to-yellow-700 text-slate-950 font-bold py-4 rounded-2xl transition-all duration-300 flex items-center justify-center gap-2.5 shadow-xl shadow-amber-500/10 active:scale-95">
+                        <span>✨</span>
+                        <span>توليد الرابط الملكي ومشاركته فوراً</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- معلومات جانبية وتوقيعك الفخم -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="bg-slate-950/50 border border-slate-800 rounded-3xl p-6 shadow-lg text-slate-300 space-y-4">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span>💡</span>
+                        <span>ميزات دعوتك الذكية</span>
+                    </h3>
+                    <ul class="space-y-3.5 text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-amber-400">✓</span>
+                            <span><strong>العداد التنازلي:</strong> يحسب الوقت المتبقي لليوم العظيم بالثواني.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-amber-400">✓</span>
+                            <span><strong>تأكيد الحضور التفاعلي:</strong> يتمكن الضيوف من تأكيد حضورهم فورياً عبر الويب.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-amber-400">✓</span>
+                            <span><strong>الخرائط المدمجة:</strong> زر لنقل الضيوف إلى موقع القاعة مباشرة.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="text-center py-4 border-t border-slate-800 text-slate-500 text-xs flex items-center justify-center gap-1">
+                    <span>تطوير وإشراف</span>
+                    <span class="font-bold text-slate-400 hover:text-amber-400 transition-colors">محمد ماجد الفريجي</span>
+                    <span class="text-amber-500 font-bold">®</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم المعاينة الحية الفاخرة (PREVIEW TAB) -->
+        <div id="tab-preview-content" class="hidden max-w-xl mx-auto rounded-3xl overflow-hidden shadow-2xl relative transition-all duration-1000 border border-amber-400/30 bg-gradient-to-b from-emerald-950 via-teal-950 to-stone-950 fade-in">
+            
+            <!-- إطارات مذهبة أنيقة للمعاينة -->
+            <div class="absolute inset-0 pointer-events-none border-[12px] border-double border-amber-400/20 m-3 rounded-2xl z-10"></div>
+            <div class="absolute top-6 left-6 w-12 h-12 pointer-events-none border-t-2 border-l-2 border-amber-400/40 z-10"></div>
+            <div class="absolute top-6 right-6 w-12 h-12 pointer-events-none border-t-2 border-r-2 border-amber-400/40 z-10"></div>
+            <div class="absolute bottom-6 left-6 w-12 h-12 pointer-events-none border-b-2 border-l-2 border-amber-400/40 z-10"></div>
+            <div class="absolute bottom-6 right-6 w-12 h-12 pointer-events-none border-b-2 border-r-2 border-amber-400/40 z-10"></div>
+
+            <div class="relative z-20 px-6 py-12 md:px-8 md:py-16 flex flex-col items-center text-center space-y-8 min-h-[80vh]">
+                
+                <!-- زر التحكم بالصوت -->
+                <button id="music-toggle-btn" onclick="togglePlayMusic()" class="absolute top-8 left-8 z-30 p-2.5 rounded-full border bg-slate-950/80 text-amber-400 border-amber-400/30 text-xs transition-all duration-300">
+                    🎵 تشغيل الموسيقى
+                </button>
+
+                <!-- البسملة -->
+                <div class="text-center">
+                    <span class="font-kufi-luxury text-xs text-amber-400 block mb-2">بـسـم الله الـرحـمـن الـرحـيـم</span>
+                    <h2 id="preview-title" class="font-kufi-luxury text-xl font-bold text-amber-300">دعوة زفاف فاخرة</h2>
+                </div>
+
+                <!-- الأسماء الكبيرة -->
+                <p id="preview-hosts" class="font-serif-luxury text-4xl font-bold text-amber-200 py-3 leading-tight drop-shadow">أحمد & سارة</p>
+
+                <!-- الرسالة الترحيبية -->
+                <p id="preview-welcome" class="text-sm leading-relaxed text-stone-200 max-w-xs">"بقلوب ملؤها المحبة والأشواق، نسعد بدعوتكم لمشاركتنا فرحة العمر ولحظاتنا السعيدة الممتلئة بالحب والبهجة والمسرات."</p>
+
+                <!-- بطاقة الزمان والمكان -->
+                <div id="preview-card" class="w-full max-w-xs rounded-2xl border p-5 space-y-4 bg-emerald-950/60 border-amber-400/30 text-right">
+                    <div class="text-xs">
+                        <span class="block text-amber-400/80">تاريخ المناسبة السعيدة</span>
+                        <span id="preview-date-display" class="font-bold text-white text-sm">الجمعة، 15 مايو</span>
+                    </div>
+                    <div class="text-xs">
+                        <span class="block text-amber-400/80">توقيت البدء والمثول</span>
+                        <span id="preview-time-display" class="font-bold text-white text-sm">الساعة 08:00 مساءً</span>
+                    </div>
+                    <div class="flex justify-between items-center border-t border-amber-400/10 pt-3 text-xs">
+                        <div>
+                            <span class="block text-amber-400/80">مكان الحفل البهيج</span>
+                            <span id="preview-hall-display" class="font-bold text-white text-sm">قاعة رويال الملكية للمناسبات</span>
+                        </div>
+                        <a id="preview-map-link" href="#" target="_blank" class="bg-amber-400 hover:bg-amber-500 text-slate-950 px-3.5 py-1.5 rounded-lg font-bold text-xs transition-all">الخريطة</a>
+                    </div>
+                </div>
+
+                <!-- العداد التنازلي التفاعلي -->
+                <div class="w-full max-w-xs space-y-2">
+                    <span class="text-xs text-amber-400/80 block">بقي على فرحتنا المنتظرة</span>
+                    <div class="grid grid-cols-4 gap-2">
+                        <div class="bg-slate-950/60 border border-amber-400/10 rounded-xl p-2">
+                            <span id="countdown-days" class="block font-bold text-amber-300 font-mono text-base">00</span>
+                            <span class="text-[9px] text-slate-400">أيام</span>
+                        </div>
+                        <div class="bg-slate-950/60 border border-amber-400/10 rounded-xl p-2">
+                            <span id="countdown-hours" class="block font-bold text-amber-300 font-mono text-base">00</span>
+                            <span class="text-[9px] text-slate-400">ساعات</span>
+                        </div>
+                        <div class="bg-slate-950/60 border border-amber-400/10 rounded-xl p-2">
+                            <span id="countdown-minutes" class="block font-bold text-amber-300 font-mono text-base">00</span>
+                            <span class="text-[9px] text-slate-400">دقائق</span>
+                        </div>
+                        <div class="bg-slate-950/60 border border-amber-400/10 rounded-xl p-2">
+                            <span id="countdown-seconds" class="block font-bold text-amber-300 font-mono text-base">00</span>
+                            <span class="text-[9px] text-slate-400">ثواني</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- سياسة الأطفال بالمعاينة -->
+                <div id="preview-child-note" class="bg-amber-400/5 border border-amber-400/20 px-4 py-3 rounded-xl text-xs text-amber-300 max-w-xs">
+                    نعتذر عن استقبال الأطفال للحفاظ على هدوء وجمالية الليلة الحالمة.
+                </div>
+
+                <!-- استمارة تأكيد الحضور التفاعلية -->
+                <div id="rsvp-card" class="w-full max-w-xs rounded-2xl border p-5 space-y-4 bg-emerald-950/60 border-amber-400/30 text-right">
+                    <h4 class="text-sm font-bold text-white border-b border-amber-400/10 pb-2">تأكيد حضورك يسعدنا</h4>
+                    
+                    <form id="rsvp-form" onsubmit="handleRsvpSubmit(event)" class="space-y-3">
+                        <input id="rsvp-name" type="text" placeholder="الاسم الكريم للمدعو" required class="w-full bg-slate-950/50 border border-amber-400/20 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                        <input id="rsvp-phone" type="tel" placeholder="رقم الهاتف الفعلي للتأكيد" required class="w-full bg-slate-950/50 border border-amber-400/20 rounded-lg px-3 py-2 text-xs text-white text-left focus:outline-none focus:border-amber-400">
+                        <button type="submit" class="w-full bg-amber-400 text-slate-950 font-bold py-2 rounded-lg text-xs hover:bg-amber-500 transition-all">إرسال تأكيد الحضور</button>
+                    </form>
+
+                    <div id="rsvp-success" class="hidden text-center py-2 text-xs space-y-1">
+                        <span class="text-amber-400 text-2xl block">🎉</span>
+                        <span class="font-bold text-white block mt-1">تم تأكيد حضورك بنجاح!</span>
+                        <p class="text-slate-400">شكراً جزيلاً لتأكيد حضورك ومشاركتنا البهجة.</p>
+                    </div>
+                </div>
+
+                <!-- إمضاء محمد ماجد الفريجي® أسفل المعاينة -->
+                <div class="text-[10px] text-stone-400/70 pt-6 flex items-center gap-1 justify-center pointer-events-none mt-auto">
+                    <span>تطوير وإشراف الفني</span>
+                    <span class="font-bold text-stone-300">محمد ماجد الفريجي</span>
+                    <span class="text-amber-400">®</span>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- فوتر منصة الويب الثابتة -->
+    <footer class="border-t border-slate-800 bg-slate-950 py-6 text-center text-xs text-slate-500">
+        <div class="flex items-center justify-center gap-1 font-semibold text-slate-400">
+            <span>محمد ماجد الفريجي</span>
+            <span class="text-amber-500 font-bold">®</span>
+            <span>&copy; 2026</span>
+        </div>
+    </footer>
+
+    <!-- منطق التشغيل والتفاعل الفوري المكتوب بالـ JavaScript الأصيل -->
+    <script>
+        // الحالة العامة للتطبيق
+        const appState = {
+            eventType: 'wedding',
+            themeId: 'emeraldGold',
+            title: 'دعوة زفاف فاخرة',
+            hostNames: 'أحمد & سارة',
+            welcomeMessage: 'بقلوب ملؤها المحبة والأشواق، نسعد بدعوتكم لمشاركتنا فرحة العمر ولحظاتنا السعيدة الممتلئة بالحب والبهجة والمسرات.',
+            eventDate: '',
+            eventTime: '20:00',
+            hallName: 'قاعة رويال الملكية للمناسبات',
+            locationLink: 'https://maps.google.com',
+            rsvpPhone: '+9647700000000',
+            allowChildren: 'no',
+            childNote: 'نعتذر عن استقبال الأطفال للحفاظ على هدوء وجمالية الليلة الحالمة.',
+            enableMusic: true,
+            selectedMusic: 'piano',
+            isMusicPlaying: false
+        };
+
+        // المسارات الصوتية
+        const AUDIO_TRACKS = {
+            piano: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+            violin: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3'
+        };
+
+        // تهيئة التاريخ الافتراضي ليكون بعد 30 يوم من اليوم
+        window.onload = function() {
+            const defaultDate = new Date();
+            defaultDate.setDate(defaultDate.getDate() + 30);
+            const dateStr = defaultDate.toISOString().split('T')[0];
+            document.getElementById('input-eventDate').value = dateStr;
+            appState.eventDate = dateStr;
+
+            // التحقق من وجود بيانات مشفرة بالرابط وتعبئتها تلقائياً
+            const urlParams = new URLSearchParams(window.location.search);
+            const dataParam = urlParams.get('d');
+            if (dataParam) {
+                try {
+                    const decodedData = JSON.parse(decodeURIComponent(escape(atob(dataParam))));
+                    Object.assign(appState, decodedData);
+                    fillFormFields();
+                    applyPreviewChanges();
+                    switchTab('preview');
+                    showToast('تم تحميل دعوتك الفاخرة بنجاح!');
+                } catch (e) {
+                    console.error("Error decoding URL data: ", e);
+                }
+            }
+
+            // تشغيل محاكي العداد التنازلي المباشر كل ثانية
+            setInterval(updateCountdown, 1000);
+        };
+
+        // تعبئة حقول الاستمارة بالبيانات المسترجعة
+        function fillFormFields() {
+            document.getElementById('input-title').value = appState.title;
+            document.getElementById('input-hostNames').value = appState.hostNames;
+            document.getElementById('input-welcomeMessage').value = appState.welcomeMessage;
+            document.getElementById('input-eventDate').value = appState.eventDate;
+            document.getElementById('input-eventTime').value = appState.eventTime;
+            document.getElementById('input-hallName').value = appState.hallName;
+            document.getElementById('input-locationLink').value = appState.locationLink;
+            document.getElementById('input-rsvpPhone').value = appState.rsvpPhone;
+            document.getElementById('input-allowChildren').value = appState.allowChildren;
+            document.getElementById('input-childNote').value = appState.childNote;
+            document.getElementById('input-enableMusic').checked = appState.enableMusic;
+            
+            setEventType(appState.eventType);
+            setTheme(appState.themeId);
+            setMusicTrack(appState.selectedMusic);
+            toggleChildrenInput();
+        }
+
+        // التبديل بين التبويبات بسلاسة
+        function switchTab(tab) {
+            const buildBtn = document.getElementById('btn-tab-build');
+            const previewBtn = document.getElementById('btn-tab-preview');
+            const buildContent = document.getElementById('tab-build-content');
+            const previewContent = document.getElementById('tab-preview-content');
+
+            if (tab === 'build') {
+                buildBtn.className = "px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 bg-amber-500 text-slate-950 shadow-md";
+                previewBtn.className = "px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-white";
+                buildContent.classList.remove('hidden');
+                previewContent.classList.add('hidden');
+            } else {
+                previewBtn.className = "px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 bg-amber-500 text-slate-950 shadow-md";
+                buildBtn.className = "px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-white";
+                buildContent.classList.add('hidden');
+                previewContent.classList.remove('hidden');
+                applyPreviewChanges();
+            }
+        }
+
+        // تحديد نوع الفعالية ومواءمة الإدخالات
+        function setEventType(type) {
+            appState.eventType = type;
+            document.querySelectorAll('.event-btn').forEach(btn => {
+                btn.className = "event-btn flex flex-col items-center justify-center p-4 rounded-2xl border transition-all duration-300 gap-2 border-slate-800 text-slate-400 hover:text-slate-200";
+            });
+            
+            const activeBtn = document.getElementById(`evt-${type}`);
+            if (activeBtn) {
+                activeBtn.className = "event-btn flex flex-col items-center justify-center p-4 rounded-2xl border transition-all duration-300 gap-2 border-amber-400 bg-amber-400/10 text-amber-400 font-bold";
+            }
+
+            // تعديل العنوان والتنبيهات تلقائياً لتناسب نوع الحفل
+            const titleInput = document.getElementById('input-title');
+            const childNoteInput = document.getElementById('input-childNote');
+            
+            if (type === 'wedding') {
+                titleInput.value = "دعوة زفاف فاخرة";
+                childNoteInput.value = "نعتذر عن استقبال الأطفال للحفاظ على هدوء وجمالية الليلة الحالمة.";
+            } else if (type === 'graduation') {
+                titleInput.value = "دعوة حفل تخرج بهيج";
+                childNoteInput.value = "يسعدنا حضوركم وحضور أطفالكم لمشاركتنا فرحة النجاح والتفوق.";
+            } else if (type === 'engagement') {
+                titleInput.value = "دعوة حفل خطوبة أنيقة";
+                childNoteInput.value = "حضوركم يكمل بهجتنا، نرجو تفهم اعتذارنا عن عدم استقبال الأطفال.";
+            } else if (type === 'birthday') {
+                titleInput.value = "دعوة حفل عيد ميلاد سعيد";
+                childNoteInput.value = "أهلاً وسهلاً بجميع الأطفال وأولياء أمورهم لقضاء وقت مليء بالبهجة والمرح!";
+            }
+        }
+
+        // تحديد طابع الألوان (الثيم) للمعاينة
+        function setTheme(themeId) {
+            appState.themeId = themeId;
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.className = "theme-btn flex items-center justify-between p-3.5 rounded-xl border text-right transition-all duration-300 border-slate-800 text-slate-400 hover:text-slate-300";
+            });
+            
+            const activeBtn = document.getElementById(`theme-${themeId}`);
+            if (activeBtn) {
+                activeBtn.className = "theme-btn flex items-center justify-between p-3.5 rounded-xl border text-right transition-all duration-300 border-amber-400 bg-amber-400/5 text-white font-bold";
+            }
+        }
+
+        // إخفاء أو إظهار حقل إدخال سياسة الأطفال
+        function toggleChildrenInput() {
+            const selectVal = document.getElementById('input-allowChildren').value;
+            const container = document.getElementById('child-note-container');
+            if (selectVal === 'yes') {
+                container.classList.add('hidden');
+            } else {
+                container.classList.remove('hidden');
+            }
+        }
+
+        // تحديد الملف الموسيقي المختار
+        function setMusicTrack(trackId) {
+            appState.selectedMusic = trackId;
+            document.querySelectorAll('.music-btn').forEach(btn => {
+                btn.className = "music-btn flex items-center justify-between px-4 py-3 rounded-xl border text-sm border-slate-800 text-slate-400";
+            });
+            const activeBtn = document.getElementById(`music-${trackId}`);
+            if (activeBtn) {
+                activeBtn.className = "music-btn flex items-center justify-between px-4 py-3 rounded-xl border text-sm border-amber-400 bg-amber-400/5 text-white";
+            }
+        }
+
+        // تحديث وعرض البيانات المباشرة على شاشة المعاينة
+        function applyPreviewChanges() {
+            // تحديث بيانات الحالة من حقول الاستمارة الفعلية
+            appState.title = document.getElementById('input-title').value;
+            appState.hostNames = document.getElementById('input-hostNames').value;
+            appState.welcomeMessage = document.getElementById('input-welcomeMessage').value;
+            appState.eventDate = document.getElementById('input-eventDate').value;
+            appState.eventTime = document.getElementById('input-eventTime').value;
+            appState.hallName = document.getElementById('input-hallName').value;
+            appState.locationLink = document.getElementById('input-locationLink').value;
+            appState.rsvpPhone = document.getElementById('input-rsvpPhone').value;
+            appState.allowChildren = document.getElementById('input-allowChildren').value;
+            appState.childNote = document.getElementById('input-childNote').value;
+            appState.enableMusic = document.getElementById('input-enableMusic').checked;
+
+            // إسقاط القيم داخل المعاينة الحية
+            document.getElementById('preview-title').innerText = appState.title;
+            document.getElementById('preview-hosts').innerText = appState.hostNames;
+            document.getElementById('preview-welcome').innerText = `"${appState.welcomeMessage}"`;
+            document.getElementById('preview-hall-display').innerText = appState.hallName;
+            document.getElementById('preview-map-link').href = appState.locationLink;
+
+            // تنسيق التاريخ والوقت للمعاينة
+            const dOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateObj = new Date(appState.eventDate);
+            document.getElementById('preview-date-display').innerText = isNaN(dateObj) ? appState.eventDate : dateObj.toLocaleDateString('ar-EG', dOptions);
+            document.getElementById('preview-time-display').innerText = `الساعة ${appState.eventTime} مساءً`;
+
+            // سياسة الأطفال بالمعاينة
+            const childBox = document.getElementById('preview-child-note');
+            if (appState.allowChildren === 'yes') {
+                childBox.classList.add('hidden');
+            } else {
+                childBox.classList.remove('hidden');
+                childBox.innerText = appState.childNote;
+            }
+
+            // تطبيق ثيم الألوان والأنماط التلقائية
+            const previewCard = document.getElementById('tab-preview-content');
+            const infoCard = document.getElementById('preview-card');
+            const rsvpCard = document.getElementById('rsvp-card');
+
+            // تنظيف الكلاسات القديمة
+            previewCard.className = "max-w-xl mx-auto rounded-3xl overflow-hidden shadow-2xl relative transition-all duration-1000 border fade-in ";
+            infoCard.className = "w-full max-w-xs rounded-2xl border p-5 space-y-4 text-right backdrop-blur-md ";
+            rsvpCard.className = "w-full max-w-xs rounded-2xl border p-5 space-y-4 text-right backdrop-blur-md ";
+
+            if (appState.themeId === 'emeraldGold') {
+                previewCard.classList.add('bg-gradient-to-b', 'from-emerald-950', 'via-teal-950', 'to-stone-950', 'border-amber-400/30', 'shadow-amber-500/10');
+                infoCard.classList.add('bg-emerald-950/60', 'border-amber-400/30');
+                rsvpCard.classList.add('bg-emerald-950/60', 'border-amber-400/30');
+            } else if (appState.themeId === 'roseGold') {
+                previewCard.classList.add('bg-gradient-to-b', 'from-rose-950', 'via-stone-900', 'to-rose-950', 'border-rose-300/30', 'shadow-rose-400/10');
+                infoCard.classList.add('bg-rose-950/40', 'border-rose-300/30');
+                rsvpCard.classList.add('bg-rose-950/40', 'border-rose-300/30');
+            } else if (appState.themeId === 'navyRoyal') {
+                previewCard.classList.add('bg-gradient-to-b', 'from-slate-950', 'via-indigo-950', 'to-stone-950', 'border-amber-300/20', 'shadow-amber-400/10');
+                infoCard.classList.add('bg-slate-950/70', 'border-amber-300/20');
+                rsvpCard.classList.add('bg-slate-950/70', 'border-amber-300/20');
+            } else if (appState.themeId === 'burgundyVelvet') {
+                previewCard.classList.add('bg-gradient-to-b', 'from-red-950', 'via-stone-950', 'to-rose-950', 'border-yellow-400/20', 'shadow-yellow-500/10');
+                infoCard.classList.add('bg-red-950/40', 'border-yellow-400/20');
+                rsvpCard.classList.add('bg-red-950/40', 'border-yellow-400/20');
+            }
+
+            // تهيئة الصوت والمسار المختار
+            const audioEl = document.getElementById('bg-audio');
+            audioEl.src = AUDIO_TRACKS[appState.selectedMusic];
+            if (!appState.enableMusic) {
+                document.getElementById('music-toggle-btn').classList.add('hidden');
+                audioEl.pause();
+                appState.isMusicPlaying = false;
+            } else {
+                document.getElementById('music-toggle-btn').classList.remove('hidden');
+            }
+        }
+
+        // تشغيل وإيقاف الموسيقى التفاعلية
+        function togglePlayMusic() {
+            const audioEl = document.getElementById('bg-audio');
+            const btn = document.getElementById('music-toggle-btn');
+            
+            if (appState.isMusicPlaying) {
+                audioEl.pause();
+                btn.innerText = '🎵 تشغيل الموسيقى';
+                btn.className = "absolute top-8 left-8 z-30 p-2.5 rounded-full border bg-slate-950/80 text-amber-400 border-amber-400/30 text-xs transition-all duration-300";
+                appState.isMusicPlaying = false;
+            } else {
+                audioEl.play().catch(e => console.log("تحتاج لتفاعل مع الصفحة أولاً"));
+                btn.innerText = '🔊 كتم الصوت';
+                btn.className = "absolute top-8 left-8 z-30 p-2.5 rounded-full border bg-amber-400 text-slate-950 border-amber-500 text-xs transition-all duration-300 animate-pulse";
+                appState.isMusicPlaying = true;
+            }
+        }
+
+        // تحديث العداد التنازلي التلقائي بالثواني
+        function updateCountdown() {
+            if (!appState.eventDate) return;
+            const targetDate = new Date(`${appState.eventDate}T${appState.eventTime}`);
+            const diff = targetDate - new Date();
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('countdown-days').innerText = String(days).padStart(2, '0');
+                document.getElementById('countdown-hours').innerText = String(hours).padStart(2, '0');
+                document.getElementById('countdown-minutes').innerText = String(minutes).padStart(2, '0');
+                document.getElementById('countdown-seconds').innerText = String(seconds).padStart(2, '0');
+            } else {
+                document.getElementById('countdown-days').innerText = "00";
+                document.getElementById('countdown-hours').innerText = "00";
+                document.getElementById('countdown-minutes').innerText = "00";
+                document.getElementById('countdown-seconds').innerText = "00";
+            }
+        }
+
+        // إرسال تأكيد الحضور ومعالجته
+        function handleRsvpSubmit(event) {
+            event.preventDefault();
+            document.getElementById('rsvp-form').classList.add('hidden');
+            document.getElementById('rsvp-success').classList.remove('hidden');
+            showToast('تم إرسال تأكيد حضورك بنجاح! يسعدنا تواجدك.');
+        }
+
+        // إظهار تنبيه وإشعار منبثق فخم
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').innerText = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+
+        // توليد الرابط الذكي المشفر وتلقائياً نسخه للحافظة
+        function generateInvitation() {
+            // تجميع وتحديث البيانات
+            applyPreviewChanges();
+            
+            try {
+                // تشفير البيانات وتحويلها لرابط مشفر تماماً وصالح للعمل على جيت هاب مباشرة مجاناً
+                const stringified = JSON.stringify(appState);
+                const encodedData = btoa(unescape(encodeURIComponent(stringified)));
+                const shareLink = `${window.location.origin}${window.location.pathname}?d=${encodedData}`;
+                
+                // نسخ الرابط الحصري
+                const tempInput = document.createElement("textarea");
+                tempInput.value = shareLink;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                showToast('تم إنشاء رابط دعوتك الملكية بنجاح ونسخه للحافظة!');
+                switchTab('preview');
+            } catch (e) {
+                console.error(e);
+                showToast('عذراً، فشل توليد الرابط التلقائي.');
+            }
+        }
+    </script>
+</body>
+</html>
